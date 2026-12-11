@@ -49,41 +49,42 @@ tag.
 
 ## Android App Release
 
-- [ ] Prepare release notes and user-facing guides in a documentation-only PR
-      for the intended release snapshot before publishing the APK.
-- [ ] Bump Android `versionName` and `versionCode`.
-- [ ] Build the signed release APK.
-- [ ] Verify the APK file name and SHA-256. Do not publish or rename an
-      unsigned APK as the public release asset.
-- [ ] Prepare `docs/releases/android-companion.json` with the matching Android
-      version, download URLs, and verified APK SHA-256 in the release docs PR.
-- [ ] Upload the APK to the public `ClawMobile/ClawMobile` release assets.
-- [ ] Upload the generated `ClawMobile-update.json` beside the APK.
-- [ ] Verify that `README.md`, `docs/android-companion-app.md`, release notes,
-      and both metadata files identify the same published Android build.
-- [ ] Confirm the public release page and direct APK download link both resolve.
-- [ ] Update GitHub release notes, including Social / Trusted Contacts changes
-      when relevant.
-- [ ] Smoke test app-local Tasks, Skills, Social, Share, Settings, optional
-      Accessibility/ADB capabilities, and task completion notifications on a
-      real Android device.
-- [ ] Redeem a fresh test invitation in **Settings > Runtime Setup >
-      ClawMobile Beta**, refresh quota, run a task, and confirm the original code
-      is not displayed or retained in the input field.
-- [ ] Confirm the published test build does not contain the deferred Feedback
-      settings entry.
-- [ ] Confirm invitation codes are distributed privately rather than through
-      public GitHub issues, release notes, or repository files.
-- [ ] Smoke test Shell Runtime setup only when the release changes Termux/OpenClaw
-      behavior.
+### Source and testing
 
-## Release
+- [ ] Set Android `versionName` in the Android source repository and confirm the
+      Play workflow's next `versionCode`.
+- [ ] Smoke test Chat, On screen, and Background on a paired device. Check voice
+      input, Settings, Share, Social, and completion notifications as applicable.
+- [ ] When testing ClawMobile Beta, redeem a fresh invitation under
+      **Settings → Model → ClawMobile Beta**. Refresh usage, run a task, and
+      confirm the invitation code clears after redemption.
+- [ ] Share invitation codes privately.
+- [ ] Smoke test Shell Runtime setup when the release changes Termux/OpenClaw.
+- [ ] Tag the verified source in the Android source repository.
 
-- [ ] Create the public repository tag for this snapshot, for example `v0.5.1`.
-- [ ] Include release notes that describe:
-      - recommended install path
-      - generated-skill preview status
-      - experimental fast path/batch status
-      - known limitations
+### Google Play internal testing
+
+- [ ] Verify that the Play workflow built and verified the signed AAB and uploaded
+      it to the intended track.
+- [ ] Record the published `versionName` and `versionCode` in the internal
+      testing notes.
+
+### Public GitHub APK
+
+- [ ] Build and verify the signed APK and record its filename and SHA-256.
+- [ ] Upload the APK and matching `ClawMobile-update.json` to
+      `android-latest` in the public ClawMobile repository.
+- [ ] Verify the Release page, direct APK link, version, and checksum.
+- [ ] Update the Android download guides, release notes, and
+      `docs/releases/android-companion.json` in Dev and public. Check that the
+      APK metadata matches the actual GitHub asset and that the testing guide
+      identifies the build available on Play.
+
+## ClawMobile Runtime Release
+
+- [ ] Create the public repository tag for the runtime release, for example
+      `v0.5.1`.
+- [ ] Cover the install path, relevant runtime changes, and known limitations in
+      the release notes.
 - [ ] Test the one-command bootstrap from a clean Termux environment when
       possible.

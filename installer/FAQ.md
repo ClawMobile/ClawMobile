@@ -352,7 +352,7 @@ Apply through the
 individually and may be limited by device compatibility and testing capacity.
 Do not request or share a code in a public GitHub issue.
 
-After receiving a code, open **Settings > Runtime Setup**, choose
+After receiving a code, open **Settings → Model**, choose
 **ClawMobile Beta**, enter the code, and tap **Activate**. See the
 [Android beta testing guide](../docs/android-beta-testing.md) for the complete
 test flow.
@@ -372,7 +372,7 @@ Do not send the invitation code in a screenshot, GitHub issue, or public log.
 
 ## ClawMobile Beta access expired or reached its quota
 
-Open **Settings > Runtime Setup > ClawMobile Beta** and tap **Refresh usage** or
+Open **Settings → Model → ClawMobile Beta** and tap **Refresh usage** or
 **Check access**.
 
 The monthly request limit is enforced. The daily request value is a suggested

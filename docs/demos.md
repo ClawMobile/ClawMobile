@@ -1,17 +1,14 @@
-# ClawMobile Demo Gallery
+# Historical ClawMobile Demos
 
-This page keeps additional ClawMobile demos outside the README so the project
-front page can stay focused on the Android app and first-run setup flow.
+These recordings show earlier experiments with the Termux/OpenClaw Shell Runtime
+and Telegram. The [Android app guide](android-companion-app.md) covers the
+current release and its setup.
 
 ## Mobile Skill Demo
 
-Teach ClawMobile by doing the task once on the phone. It records the
-demonstration, turns the trace into a reusable OpenClaw skill, and can run that
-skill later from a natural-language request.
-
-The screenshots below use Telegram as one supported command channel. The
-Android app is now the recommended first control surface for setup, runtime
-status, tasks, skills, and trusted-agent messaging.
+This demo shows an earlier prototype recording a phone task and turning its
+trace into a reusable OpenClaw skill. The screenshots use Telegram as the
+command channel.
 
 <table>
   <tr>
@@ -60,12 +57,9 @@ only on one-off screenshot reasoning.
 This is especially useful for mobile apps where pure screenshot-based agents can
 mis-click, lose context, or repeat expensive verification loops.
 
-Generated skills are a **public-preview** capability. The core flow can record a
-demo, generate a reusable skill, promote it into the OpenClaw workspace, and use
-later execution feedback as attached evidence. Reliability improves with
-additional demonstrations, cleaner starting app states, and feedback from real
-executions. Fast paths and batch execution are experimental accelerators for
-stable generated-skill steps, not a replacement for normal recovery.
+The prototype explored promoting a recorded skill to the OpenClaw workspace
+and attaching execution feedback. It also explored fast paths and batch
+execution for stable steps.
 
 ## Additional Demos
 

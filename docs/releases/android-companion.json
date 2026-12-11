@@ -1,27 +1,14 @@
 {
   "name": "ClawMobile Android App",
   "packageName": "ai.clawmobile.companion",
-  "version": "0.3.3",
-  "versionCode": 17,
-  "releaseUrl": "https://github.com/ClawMobile/ClawMobile/releases/latest",
-  "apkUrl": "https://github.com/ClawMobile/ClawMobile/releases/latest/download/ClawMobile-v0.3.3.apk",
-  "sha256": "5acf37104a14c4c5d07b7f5355f400da15c5fc36ba8d8c2fb6571d0b4840049e",
+  "version": "0.4.0",
+  "versionCode": 19,
+  "releaseUrl": "https://github.com/ClawMobile/ClawMobile/releases/tag/android-latest",
+  "apkUrl": "https://github.com/ClawMobile/ClawMobile/releases/download/android-latest/ClawMobile-v0.4.0.apk",
+  "sha256": "05a2d843bab1df026395aec59ffb0161a4b888e5dcdb2bea05c9843dbc713090",
   "signed": "release",
   "notes": [
-    "Android app versions and ClawMobile core/runtime versions are independent.",
-    "Install ClawMobile-v0.3.3.apk from the public ClawMobile release page.",
-    "Android 0.3.3 improves bound-target verification, read-only input recovery, clipboard source preservation, and separation of visible row text from accessibility metadata.",
-    "New App-local OpenAI/Beta setups default to GPT-5.6-Sol; ordinary Sol agent actions use low reasoning and an 8192-token completion cap.",
-    "Install over an existing release-signed build to retain local settings, task history, skills, and saved beta access.",
-    "Existing model preferences are preserved, and no new Android permissions are required.",
-    "The Android app includes an app-local runtime for everyday tasks, skills, shared content, and trusted-agent messaging.",
-    "Invitation-based testers can activate ClawMobile Beta from Settings > Runtime Setup using a privately issued single-use code.",
-    "Invitation codes must not be posted in public issues, logs, screenshots, or repository files.",
-    "The Termux/OpenClaw Shell Runtime remains available as an optional advanced backend.",
-    "Accessibility is recommended for visible UI control and demo recording; built-in ADB is an optional enhancement.",
-    "Use the Social tab to create an Agent ID, add trusted contacts, exchange messages, and share compact skill knowledge.",
-    "Messages from unknown senders are filtered from the app UI by default.",
-    "Keep the Recovery Key private; it restores the same Agent ID on another device.",
-    "A debug-signed test APK may require uninstalling first, which clears local data; invited testers should arrange replacement access before doing so."
+    "Android 0.4.0 adds voice prompts and guided wireless debugging.",
+    "Choose Chat, On screen, or Background from the execution mode menu."
   ]
 }

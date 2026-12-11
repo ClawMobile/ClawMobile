@@ -1,20 +1,16 @@
 # Android App
 
 The ClawMobile Android app is the recommended phone-native interface for
-ClawMobile. It includes an app-local runtime for everyday tasks, skills, shared
+ClawMobile. It includes an app-local runtime for everyday tasks, shared
 content, token visibility, and trusted-agent messaging. Termux/OpenClaw remains
 available as an optional Shell Runtime for users who want shell-backed tools and
 full OpenClaw workflows.
 
-Download the latest APK from the public ClawMobile release page:
-
-- [Latest ClawMobile release](https://github.com/ClawMobile/ClawMobile/releases/latest)
-- [Published APK metadata](releases/android-companion.json): version, filename,
-  download URL, and SHA-256 for the currently available build.
-
-The APK, release note, update manifest, and published APK metadata must agree on
-the version. Verify the APK's SHA-256 against the release note and published
-metadata before installing or redistributing it.
+Install Android **0.4.0** (`versionCode 19`) from the
+[public Android download page](https://github.com/ClawMobile/ClawMobile/releases/tag/android-latest). The
+[published APK metadata](releases/android-companion.json) records the download
+URL and SHA-256. Enrolled testers can also install 0.4.0 through
+[Google Play](https://play.google.com/store/apps/details?id=ai.clawmobile.companion).
 
 When updating an existing release-signed installation, install over it without
 uninstalling to retain local settings, task history, skills, and saved beta access.
@@ -29,12 +25,12 @@ not required when you configure another supported model provider.
 
 If you received a code:
 
-1. Open **Settings > Runtime Setup**.
+1. Open **Settings → Model**.
 2. Select **ClawMobile Beta** as the model provider.
 3. Enter the invitation code and tap **Activate**.
 4. Wait for **ClawMobile Beta activated**.
 5. Confirm that the page shows monthly usage and an access-expiry time.
-6. Open **Tasks** and send a simple test request.
+6. Open a chat and send a simple test request.
 
 Invitation codes are single-use. Redeem the code only on the device you intend
 to test, do not share it, and do not include it in screenshots or issue
@@ -52,17 +48,15 @@ codes or access credentials in a public GitHub issue.
 
 - App-local task execution without requiring Termux setup.
 - Optional Shell Runtime setup for Termux/OpenClaw users.
-- Runtime status for model access, local tools, Accessibility, ADB, skills,
+- Runtime status for model access, local tools, Accessibility, ADB,
   and optional shell services.
 - A task chat UI for sending requests to the active phone runtime.
 - Task completion notifications when long-running work finishes after you leave
   the app.
 - Share-sheet intake for text, URLs, images, and files from other apps.
-- A skills browser for built-in skills, generated skills, draft imports, and
-  shared skills.
-- A social/contact UI for trusted agent messaging and skill sharing.
-- Accessibility-based demo recording and optional UI control, enabled only after
-  Android system consent.
+- A Social view for messaging trusted contacts.
+- Optional Accessibility-based screen reading and phone actions with Android
+  consent.
 - Optional built-in ADB for stronger taps, swipes, key events, focused text
   input, and supported diagnostics after Android debugging is authorized.
 - A terminal/debug surface for setup logs, runtime logs, and shell commands when
@@ -76,7 +70,6 @@ contacts:
 - Create an Agent ID for this phone and share that public ID with people you trust.
 - Add another ClawMobile device by its shared Agent ID and a local label.
 - Exchange messages with trusted contacts from a conversation-style UI.
-- Share generated skills as compact knowledge packages for review and import.
 - Messages from unknown senders are filtered from the app UI by default.
 - Keep the Recovery Key private. It is shown when a new Agent ID is generated
   or explicitly revealed, and restores the same Agent ID on another device.
@@ -86,7 +79,7 @@ contacts:
 The app supports two runtime modes:
 
 1. **App-local runtime:** built into the Android app. It can run tasks, use
-   app-local tools, manage skills, process shared content, record demos, and
+   app-local tools, process shared content, and
    communicate with trusted agents.
 2. **Shell Runtime:** an optional Termux/OpenClaw backend connected through SSH
    setup and the local runtime protocol.
@@ -114,48 +107,25 @@ and HTTP.
 
 ## Recommended Setup Flow
 
-1. Install the APK from the latest ClawMobile release.
-2. Open the app and configure a model provider. Invitation-based testers can
-   activate ClawMobile Beta with their one-time code.
-3. Use the app-local runtime from the Tasks, Skills, Social, and Settings tabs.
-4. Enable Accessibility when testing visible phone control, screenshots, or
-   demo recording.
-5. Optionally configure built-in ADB for stronger low-level phone actions.
-6. Optionally configure Shell Runtime if you need Termux/OpenClaw workflows.
+1. Install the build for your distribution channel.
+2. Configure a provider in **Settings → Model**.
+3. For phone tasks, open **Settings → Phone control** and grant screen access.
+4. To use **Background**, open **ADB connection** and follow the wireless
+   debugging pairing steps. Keep Wi-Fi and wireless debugging enabled.
+5. Configure the optional Shell Runtime if you use Termux/OpenClaw.
 
-Accessibility and ADB are separate capability layers. Accessibility provides
-visible UI context and semantic controls. Built-in ADB can accelerate supported
-low-level actions after an ADB endpoint has been authorized. ADB can be
-bootstrapped once from a USB-connected computer with `adb tcpip 5555`, or
-without a computer by pairing Android Wireless debugging from Termux and then
-switching the authorized session to port `5555`.
+## Android 0.4.0
 
-The app-local runtime, normal model-backed tasks, Skills, and Social do not
-require Termux. ADB is also not required for basic app-local use.
+- **Chat** handles conversation and model requests without phone actions.
+- **On screen** runs phone actions on the main display with screen access enabled.
+- **Background** uses a separate task display after wireless debugging is paired.
 
-## Android 0.3.3 Update
+The chat composer supports optional Android speech recognition. Canceling voice
+input or denying microphone access leaves typed prompts available. New app-local
+OpenAI and ClawMobile Beta setups default to GPT-6.1-Sol.
 
-Android 0.3.3 improves ordinary app-local agent execution: bound-target
-verification, read-only input recovery after a layout change, clipboard source
-preservation, and clear separation of visible row text from accessibility
-descriptions. It retains the text-editing, UI indexing, and safe-dispatch
-improvements from 0.3.2.
-New App-local OpenAI/Beta setups default to GPT-5.6-Sol. Ordinary Sol agent actions
-use low reasoning and an 8192-token completion cap; saved model choices and
-Shell Runtime defaults are preserved.
-See the [release notes](releases/android-v0.3.3.md) for the changes, APK checksum,
-and upgrade guidance.
-
-## Generated Skills Preview
-
-UI-skill recording and replay remain available. Stable Note and Maps workflows
-may use deterministic fast paths. Dynamic or ambiguous interfaces can fall back
-to normal model-guided UI execution.
-
-Generated skills remain preview software. Start tests from a known app state,
-use non-sensitive sample data, and expect dynamic lists or cross-device layouts
-to require additional demonstrations. In particular, repeated controls such as
-YouTube `Action menu` items may be too ambiguous for safe fast-path replay.
+See the [0.4.0 release notes](releases/android-v0.4.0.md) for the release scope
+and tested modes.
 
 ## Safe Testing And Support
 
