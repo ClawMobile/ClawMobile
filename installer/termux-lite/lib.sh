@@ -766,7 +766,7 @@ clawmobile_sync_workspace_seed() {
   local seed_dir="$repo_root/installer/workspace-seed-lite"
   local workspace="${OPENCLAW_WORKSPACE:-$HOME/.openclaw/workspace}"
   local skills_src="$seed_dir/skills"
-  local skills_dst="$workspace/skills"
+  local skills_dst=""
 
   mkdir -p "$workspace"
   if command -v openclaw >/dev/null 2>&1; then
@@ -781,6 +781,7 @@ clawmobile_sync_workspace_seed() {
 
   export OPENCLAW_WORKSPACE="$workspace"
   export CLAWDHUB_WORKDIR="$workspace"
+  skills_dst="$workspace/skills"
 
   clawmobile_seed_openclaw_workspace_defaults "$workspace"
   clawmobile_sync_marked_block "$workspace/AGENTS.md" "$seed_dir/AGENTS.mobile.md"
@@ -789,7 +790,11 @@ clawmobile_sync_workspace_seed() {
   if [ -d "$skills_src" ]; then
     mkdir -p "$skills_dst"
     if command -v rsync >/dev/null 2>&1; then
-      rsync -a "$skills_src"/ "$skills_dst"/
+      # rsync 3.5.0 securely opens every component of an absolute receiver
+      # path. Android denies Termux an O_PATH open of protected /data parents
+      # even though it allows traversal into the app's own private directory.
+      # Enter the receiver first and pass "." to avoid reopening /data parents.
+      (cd "$skills_dst" && rsync -a "$skills_src"/ .)
     else
       cp -R "$skills_src"/. "$skills_dst"/
     fi
