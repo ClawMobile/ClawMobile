@@ -7,6 +7,15 @@ useful snapshots rather than long-term API stability.
 
 ## Unreleased
 
+## Android 0.4.0
+
+- Add optional voice input through Android speech recognition.
+- Guide wireless debugging pairing and support background tasks on a separate display.
+- Improve on-screen control selection and show usage totals for cancelled or failed tasks.
+- Open Calendar and Contacts editors in the app specified in the request.
+- See the [Android 0.4.0 release notes](docs/releases/android-v0.4.0.md) for
+  availability and setup.
+
 ## Android 0.3.3
 
 - Fix UI references being misread as numeric text during click verification.

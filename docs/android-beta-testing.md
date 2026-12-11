@@ -1,10 +1,7 @@
 # Android Beta Testing
 
-This guide is for invited testers of the ClawMobile Android public preview.
-The test target is Android **0.3.3** (`versionCode 17`). See the
-[release notes](releases/android-v0.3.3.md) and
-[published APK metadata](releases/android-companion.json) for the download and
-checksum.
+This guide covers Android **0.4.0** (`versionCode 19`) on the Google Play
+internal testing track. See the [0.4.0 release notes](releases/android-v0.4.0.md).
 
 ## Get A Test Invitation
 
@@ -18,28 +15,23 @@ Each tester should receive a code privately from a ClawMobile maintainer.
 
 ## Install The Test Build
 
-1. Download the release-signed APK from the
-   [latest ClawMobile release](https://github.com/ClawMobile/ClawMobile/releases/latest).
-2. Confirm that the asset filename and version match the published APK metadata.
-3. Confirm its SHA-256 against the release note and published APK metadata.
-4. Allow your browser or file manager to install this APK when Android asks.
-5. Open ClawMobile and confirm that the app or system app details show the
-   published Android version.
+1. Enroll using the Google Play internal testing link shared by the maintainer.
+2. Install ClawMobile from [Google Play](https://play.google.com/store/apps/details?id=ai.clawmobile.companion)
+   with the enrolled account.
+3. Confirm the app or system app details show **0.4.0**.
 
-A release-signed APK can update an earlier public release that used the same
-signing key; do not uninstall first. If a debug-signed test APK is installed,
-Android may require you to uninstall it first. Uninstalling or clearing app data
-removes local settings, task history, locally stored skills, and saved beta access.
+For the public GitHub APK, see the [download page](https://github.com/ClawMobile/ClawMobile/releases/tag/android-latest)
+and verify its SHA-256 against the [published APK metadata](releases/android-companion.json).
 
 ## Activate ClawMobile Beta
 
 1. Open **Settings**.
-2. Open **Runtime Setup**.
+2. Open **Model**.
 3. Select **ClawMobile Beta** as the model provider.
 4. Enter the invitation code sent to you privately.
 5. Tap **Activate** and wait for **ClawMobile Beta activated**.
 6. Confirm that monthly usage and an access-expiry time are shown.
-7. Open **Tasks** and send a simple request.
+7. Open a chat and send a simple request.
 
 Activation requires network access to `https://api.clawmobile.ae`. The
 invitation code is redeemed once. The app clears the entered code after a
@@ -85,53 +77,26 @@ phone-control layers are optional:
 
 | Capability | When to use it | Setup |
 | --- | --- | --- |
-| Accessibility | Visible UI context, screenshots, OCR, tapping, typing, scrolling, and demo recording | Enable from **Settings > Runtime Setup** and approve the Android disclosure |
-| Built-in ADB | Stronger taps, swipes, key events, focused text input, and supported diagnostics | Authorize Android debugging and test `127.0.0.1:5555` in **ADB Bridge** |
+| Accessibility | Screen reading and phone actions | Enable screen access in **Settings → Phone control** |
+| Wireless debugging | Background tasks on a separate display | Follow **Settings → Phone control → ADB connection** |
 | Shell Runtime | Termux/OpenClaw, shell tools, or advanced backend workflows | Enable backend switching and follow the optional Shell Runtime setup |
-
-ADB does not replace Accessibility for understanding the visible UI. It can be
-bootstrapped with a USB-connected computer using `adb tcpip 5555`, or without a
-computer by pairing Android Wireless debugging from Termux and switching the
-authorized session to port `5555`.
 
 ## Suggested Test Pass
 
-Run tests with non-sensitive sample data:
+1. **Chat.** Send a simple question and verify the reply.
+2. **On screen.** With screen access enabled, open Calculator and verify that
+   it appears on the main display.
+3. **Background.** After pairing, open Calculator from a background task and
+   confirm the task completes while ClawMobile stays on the main display.
+4. **Voice input.** Try the microphone control and verify that the text
+   composer remains available after canceling or denying permission.
+5. **Calendar and Contacts.** If multiple apps can handle an editor, ask
+   ClawMobile to open a draft in the selected app and verify the destination
+   before saving. Use disposable sample data.
 
-1. **Activation:** redeem the invitation and refresh usage.
-2. **Basic task:** ask a normal question and confirm the reply completes.
-3. **Task lifecycle:** leave and return to a running task; confirm the composer
-   unlocks after success or failure.
-4. **Visible phone action:** with Accessibility enabled, open an app and perform
-   a reversible action.
-5. **Skill recording:** record a short workflow using test data.
-6. **Skill reuse:** run the generated Skill from a known starting state.
-7. **Recovery:** begin from a slightly different safe state and observe whether
-   ClawMobile recovers or falls back cleanly.
-8. **Optional ADB:** when configured, repeat a text-input or key-event task and
-   confirm Home still reports ADB ready.
-
-Avoid destructive actions, financial transactions, account changes, or
-messages to real contacts during initial testing.
-
-For Android 0.3.3, also check a short task with disposable sample data, such as
-adding a heading to an existing plain-text note while preserving its body and
-blank lines, or pasting a known test clipboard value without replacing its
-source. Confirm both the actual app state and ClawMobile's final report.
-Check that previous task history and
-settings remain available after the update. If a task fails, report the visible
-error text rather than repeatedly retrying and consuming quota.
-
-## Known Preview Limitations
-
-- Generated Skills work best on the same device, app version, layout, and
-  starting state used for the demonstration.
-- Dynamic lists and repeated labels can be ambiguous. ClawMobile may reject a
-  fast path and use normal model-guided UI execution instead.
-- Note and Maps workflows may use stable fast paths; some YouTube workflows
-  with repeated `Action menu` controls intentionally fall back.
-- Screenshot-heavy verification may be slower on phone hardware.
-- ADB may need to be re-enabled after a phone reboot.
+Check that task history and settings remain available after updating within
+the same distribution channel. Use non-sensitive sample data and include the
+exact visible error when reporting a failure.
 
 ## Report A Problem
 

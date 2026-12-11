@@ -9,9 +9,9 @@
 <p align="center">
   <a href="https://clawmobile.ae/">Website</a> ·
   <a href="https://dl.acm.org/doi/10.1145/3805621.3807655">Paper</a> ·
-  <a href="docs/android-companion-app.md">Android App</a> ·
+  <a href="docs/android-companion-app.md">Install Android App</a> ·
   <a href="docs/runtime-protocol-v1.md">Runtime Protocol</a> ·
-  <a href="installer/INSTALL.md">Install</a> ·
+  <a href="installer/INSTALL.md">Shell Runtime Setup</a> ·
   <a href="installer/FAQ.md">FAQ</a> ·
   <a href="SECURITY.md">Security</a> ·
   <a href="CONTRIBUTING.md">Contributing</a> ·
@@ -30,7 +30,7 @@
 ClawMobile is an agent-first phone environment for Android. It explores what
 phones could become when the primary interface is an agent instead of manual app
 switching: the agent can use local tools and files, observe Android state,
-control apps with permission, learn reusable mobile skills, and communicate
+control apps with permission, and communicate
 with trusted agents.
 
 Instead of treating the phone as a remote screen, ClawMobile makes it the
@@ -39,50 +39,41 @@ while advanced users can still connect to the Termux/OpenClaw shell runtime for
 full OpenClaw workflows.
 
 <p align="center">
-  <img src="assets/clawmobile-feature-graphic.png" width="780" alt="ClawMobile app-local runtime overview" />
+  <img src="assets/clawmobile-android-0.4.0-feature.png" width="780" alt="ClawMobile Android 0.4.0 with Chat, On screen, and Background modes" />
 </p>
 
 ## Get The Android App
 
 The Android app is the recommended way to try ClawMobile. It provides a
-phone-native UI for tasks, skills, runtime status, logs, trusted-agent
+phone-native UI for tasks, runtime status, logs, trusted-agent
 messaging, and app-local agent execution. Termux setup is optional for users who
 want the full shell-backed OpenClaw runtime.
 
-Download the
-[latest ClawMobile Android APK](https://github.com/ClawMobile/ClawMobile/releases/latest),
-read the [Android app guide](docs/android-companion-app.md), or follow the
-[Android beta testing guide](docs/android-beta-testing.md) if you received an
-invitation code. Testers who need an invitation can
-[apply through the ClawMobile waitlist](https://clawmobile.ae/#waitlist).
+Android **0.4.0** adds
+voice prompts, guided wireless debugging, background tasks, clearer usage
+totals for interrupted tasks, and support for opening Calendar and Contacts
+editors in a specified app. See the [0.4.0 release notes](docs/releases/android-v0.4.0.md).
 
-[Android 0.3.3](docs/releases/android-v0.3.3.md) improves bound-target verification,
-input readback after layout changes, and clipboard source preservation, and
-separates visible row text from accessibility metadata. New
-App-local OpenAI/Beta setups still default to GPT-5.6-Sol; saved model choices
-are preserved.
-See the release notes for the changes and upgrade guidance.
+Download the latest Android APK from the [public Android download page](https://github.com/ClawMobile/ClawMobile/releases/tag/android-latest).
+See the [Android app guide](docs/android-companion-app.md) for setup and the
+[beta testing guide](docs/android-beta-testing.md) for Google Play internal testing.
 
 <table>
   <tr>
     <td align="center">
-      <img src="assets/clawmobile-app-home-latest.png" width="190" alt="ClawMobile Android app home status dashboard" />
+      <img src="assets/android-0.4.0-chat.png" width="190" alt="ClawMobile Android 0.4.0 chat composer with voice input" />
     </td>
     <td align="center">
-      <img src="assets/clawmobile-app-tasks-latest.png" width="190" alt="ClawMobile Android app task history screen" />
+      <img src="assets/android-0.4.0-modes.png" width="190" alt="Chat, Background, and On screen options in the execution mode menu" />
     </td>
     <td align="center">
-      <img src="assets/clawmobile-app-skills-latest.png" width="190" alt="ClawMobile Android app skill library screen" />
-    </td>
-    <td align="center">
-      <img src="assets/clawmobile-app-social-latest.png" width="190" alt="ClawMobile Android app social trusted contacts screen" />
+      <img src="assets/android-0.4.0-phone-control.png" width="190" alt="ClawMobile settings for screen access, ADB pairing, and default execution mode" />
     </td>
   </tr>
   <tr>
-    <td align="center"><strong>Check readiness</strong></td>
-    <td align="center"><strong>Continue tasks</strong></td>
-    <td align="center"><strong>Reuse skills</strong></td>
-    <td align="center"><strong>Connect with trusted contacts</strong></td>
+    <td align="center"><strong>Chat and voice input</strong></td>
+    <td align="center"><strong>Execution modes</strong></td>
+    <td align="center"><strong>Phone control setup</strong></td>
   </tr>
 </table>
 
@@ -90,17 +81,16 @@ See the release notes for the changes and upgrade guidance.
 
 ### Android App (Recommended)
 
-1. Download the latest APK from the
-   [ClawMobile release page](https://github.com/ClawMobile/ClawMobile/releases/latest).
-2. Open the ClawMobile app and choose the app-local runtime to start quickly.
-3. Configure a model provider. Invitation-based testers can select
-   **ClawMobile Beta** and redeem their one-time code in **Settings > Runtime
-   Setup**.
-4. Use Tasks, Skills, Social, and Settings from the phone-native UI.
+1. Install Android 0.4.0 from the [public Android download page](https://github.com/ClawMobile/ClawMobile/releases/tag/android-latest).
+   Enrolled testers can also install it through Google Play internal testing.
+2. Open **Settings → Model** and configure a provider. Invitation-based testers
+   can select **ClawMobile Beta** and activate their one-time code.
+3. Open a chat and use **Chat**, **On screen**, or **Background** as needed.
+   Set up phone control in **Settings → Phone control**.
 
-The app-local runtime can run tasks, use local tools, manage skills, process
-shared content, show token usage, and communicate with trusted agents. Shell
-Runtime setup remains available in Settings for Termux/OpenClaw users.
+The app-local runtime handles tasks, shared content, usage totals, and
+trusted-agent messaging. Optional Shell Runtime setup is available for
+Termux/OpenClaw users.
 
 ### iOS App
 
@@ -140,7 +130,7 @@ are unfamiliar, see the FAQ before starting.
 
 More setup paths:
 
-- [Installation guide](installer/INSTALL.md)
+- [Shell Runtime setup guide](installer/INSTALL.md)
 - [Runtime reference](installer/termux-lite/README.md)
 - [FAQ](installer/FAQ.md)
 
@@ -153,10 +143,6 @@ What can you do on this phone?
 ```text
 What phone capabilities are available right now?
 ```
-
-More demos, including skill learning and Android task examples, are in the
-[demo gallery](docs/demos.md). Runtime capability details are in the
-[runtime reference](installer/termux-lite/README.md).
 
 ## Why ClawMobile?
 
@@ -179,11 +165,11 @@ between language-agent reasoning and deterministic Android actions.
 | Layer | Role |
 | --- | --- |
 | User channel | Android app, Telegram, or another OpenClaw-supported interface. |
-| App-local runtime | The built-in Android runtime for tasks, skills, tools, sharing, and trusted-agent messaging. |
+| App-local runtime | The built-in Android runtime for tasks, tools, sharing, and trusted-agent messaging. |
 | Optional OpenClaw gateway | The Termux/OpenClaw shell runtime for advanced workflows. |
 | ClawMobile workspace | Policies, reusable skills, and generated-skill artifacts. |
 | `mobile-ui` plugin | Tool bridge between OpenClaw and mobile backends. |
-| Mobile backends | App-local Android tools, Accessibility/ADB control when authorized, optional Termux tools, optional OCR, and generated skill storage. |
+| Mobile backends | App-local Android tools, Accessibility/ADB control when authorized, optional Termux tools, and optional OCR. |
 | Android apps and device state | The real mobile environment the agent observes and acts on. |
 
 The important design choice is progressive capability. The same agent can run
@@ -218,7 +204,7 @@ Read the [status and limitations](docs/status-and-limitations.md) and
 
 - Use the Android app: [docs/android-companion-app.md](docs/android-companion-app.md)
 - Test the Android beta: [docs/android-beta-testing.md](docs/android-beta-testing.md)
-- Install ClawMobile: [installer/INSTALL.md](installer/INSTALL.md)
+- Set up the optional Shell Runtime: [installer/INSTALL.md](installer/INSTALL.md)
 - Runtime reference: [installer/termux-lite/README.md](installer/termux-lite/README.md)
 - Status and limitations: [docs/status-and-limitations.md](docs/status-and-limitations.md)
 - Troubleshoot setup: [installer/FAQ.md](installer/FAQ.md)

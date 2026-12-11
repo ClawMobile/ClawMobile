@@ -31,16 +31,10 @@ versions are independent.
 
 ## Android Download
 
-[Download ClawMobile for Android](https://github.com/ClawMobile/ClawMobile/releases/download/android-latest/ClawMobile-v0.3.3.apk)
-
-- Android version: **0.3.3** (`versionCode 17`).
-- APK filename: `ClawMobile-v0.3.3.apk`.
-- SHA-256: `5acf37104a14c4c5d07b7f5355f400da15c5fc36ba8d8c2fb6571d0b4840049e`.
-
-The `android-latest` release is the fixed Android download channel. It contains
-only the current APK and update manifest; version history is kept in the
-[changelog](../../CHANGELOG.md). The [current APK metadata](android-companion.json)
-tracks the latest published Android version.
+This page records the changes in Android **0.3.3** (`versionCode 17`). Get the
+current APK from the [public Android download page](https://github.com/ClawMobile/ClawMobile/releases/tag/android-latest).
+The [current APK metadata](android-companion.json) lists the current version and
+checksum.
 
 ## Known Limitations
 
